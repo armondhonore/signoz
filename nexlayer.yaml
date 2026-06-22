@@ -1,0 +1,10 @@
+application:
+  name: signoz
+  pods:
+  - name: frontend
+    image: signoz/frontend:latest
+    path: /
+    servicePorts:
+    - 3301
+    vars:
+      BACKEND_SERVICE_MAP: "query-service:http://query-service.pod:8080"
